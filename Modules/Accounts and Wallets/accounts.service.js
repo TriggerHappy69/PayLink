@@ -1,4 +1,3 @@
-
 let db;
 
 const setDatabase = (databaseConnection) => {
@@ -172,33 +171,71 @@ const registerCustomer = async (customerData) => {
 const createAgent = async (agentData) => {
     checkDatabase();
     const { name, phone, email, terminalId, adminId } = agentData;
+
     try {
         return await db.transaction(async (trx) => {
             const admin = await trx('users').where({
-                id: adminId, user_type: 'STAFF', staff_role: 'ADMIN', status: 'ACTIVE'
+                id: adminId,
+                user_type: 'STAFF',
+                staff_role: 'ADMIN',
+                status: 'ACTIVE'
             }).first();
-            if (!admin) throw createError('An active Admin account is required to create an Agent', 403);
+
+            if (!admin) {
+                throw createError(
+                    'An active Admin account is required to create an Agent',
+                    403
+                );
+            }
 
             const [agent] = await trx('users').insert({
-                name: name.trim(), phone, email: email || null,
+                name: name.trim(),
+                phone,
+                email: email || null,
                 user_type: 'AGENT',
-                terminal_id: terminalId || null, status: 'ACTIVE'
-            }).returning(['id', 'name', 'phone', 'email', 'user_type', 'terminal_id', 'status', 'created_at']);
+                terminal_id: terminalId || null,
+                status: 'ACTIVE'
+            }).returning([
+                'id',
+                'name',
+                'phone',
+                'email',
+                'user_type',
+                'terminal_id',
+                'status',
+                'created_at'
+            ]);
 
             const [wallet] = await trx('wallets').insert({
-                user_id: agent.id, currency: 'EGP'
+                user_id: agent.id,
+                currency: 'EGP'
             }).returning(['id', 'user_id', 'currency', 'version']);
 
             await trx('audit_log').insert({
-                actor_id: adminId, action: 'AGENT_CREATED', entity_type: 'USER',
-                entity_id: agent.id, reason: `Agent account created for ${agent.name}`
+                actor_id: adminId,
+                action: 'AGENT_CREATED',
+                entity_type: 'USER',
+                entity_id: agent.id,
+                reason: `Agent account created for ${agent.name}`
             });
-            return { agent, wallet, initialBalance: { availableBalance: '0.00', heldBalance: '0.00' } };
+
+            return {
+                agent,
+                wallet,
+                initialBalance: {
+                    availableBalance: '0.00',
+                    heldBalance: '0.00'
+                }
+            };
         });
     } catch (error) {
         if (error.number === 2601 || error.number === 2627) {
-            throw createError('Phone, email or national ID is already registered', 409);
+            throw createError(
+                'Phone, email or national ID is already registered',
+                409
+            );
         }
+
         throw error;
     }
 };
@@ -325,17 +362,19 @@ const upgradeVerification = async (customerId, approvedBy, reason) => {
             .whereIn('user_type', ['CUSTOMER', 'AGENT'])
             .first();
 
-        if (!account) throw createError('Customer or Agent account not found', 404);
-        if (account.status !== 'ACTIVE') throw createError('Account is not active', 400);
-        if (source === 'AGENT_CASH' && account.user_type !== 'CUSTOMER') {
-            throw createError('Agent cash top-up is only for a customer wallet', 400);
+        if (!account) {
+            throw createError('Customer or Agent account not found', 404);
         }
 
-        if (customer.verification_level === 'VERIFIED') {
+        if (account.status !== 'ACTIVE') {
+            throw createError('Account is not active', 400);
+        }
+
+        if (account.verification_level === 'VERIFIED') {
             throw createError('Customer is already VERIFIED', 409);
         }
 
-        if (customer.verification_level !== 'BASIC') {
+        if (account.verification_level !== 'BASIC') {
             throw createError('Customer must have BASIC level', 400);
         }
 
@@ -652,7 +691,7 @@ const topUpWallet = async (customerId, topUpData) => {
         return {
             topUp,
             ledgerEntry,
-            message: `${account.user_type === 'AGENT' ? 'Agent' : 'Customer'} wallet topped up successfully`
+            message: 'Customer wallet topped up successfully'
         };
     });
 };
