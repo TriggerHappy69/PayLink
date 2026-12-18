@@ -1,0 +1,829 @@
+
+> paylink@1.0.0 test:coverage:gate
+> node --experimental-test-coverage --test --test-coverage-include='Modules/**/*.js' --test-coverage-lines=70 tests/unit/*.test.js
+
+TAP version 13
+# Subtest: registration accepts valid customer data
+ok 1 - registration accepts valid customer data
+  ---
+  duration_ms: 2.727661
+  type: 'test'
+  ...
+# Subtest: registration rejects blank name
+ok 2 - registration rejects blank name
+  ---
+  duration_ms: 0.243273
+  type: 'test'
+  ...
+# Subtest: registration rejects invalid phone and national ID
+ok 3 - registration rejects invalid phone and national ID
+  ---
+  duration_ms: 0.144871
+  type: 'test'
+  ...
+# Subtest: verification accepts valid IDs and reason
+ok 4 - verification accepts valid IDs and reason
+  ---
+  duration_ms: 0.38939
+  type: 'test'
+  ...
+# Subtest: verification rejects invalid approver
+ok 5 - verification rejects invalid approver
+  ---
+  duration_ms: 0.137194
+  type: 'test'
+  ...
+# Subtest: top-up accepts simulated card
+ok 6 - top-up accepts simulated card
+  ---
+  duration_ms: 0.521961
+  type: 'test'
+  ...
+# Subtest: top-up accepts agent cash with agent ID
+ok 7 - top-up accepts agent cash with agent ID
+  ---
+  duration_ms: 0.190899
+  type: 'test'
+  ...
+# Subtest: top-up rejects zero, malformed amount and unsupported source
+ok 8 - top-up rejects zero, malformed amount and unsupported source
+  ---
+  duration_ms: 0.2607
+  type: 'test'
+  ...
+# Subtest: top-up rejects missing agent ID for agent cash
+ok 9 - top-up rejects missing agent ID for agent cash
+  ---
+  duration_ms: 0.14151
+  type: 'test'
+  ...
+# Subtest: top-up rejects agent ID for simulated card
+ok 10 - top-up rejects agent ID for simulated card
+  ---
+  duration_ms: 0.096241
+  type: 'test'
+  ...
+# Subtest: customer ID validator accepts UUID and rejects invalid ID
+ok 11 - customer ID validator accepts UUID and rejects invalid ID
+  ---
+  duration_ms: 0.124494
+  type: 'test'
+  ...
+# Subtest: update validator accepts partial update and rejects invalid phone
+ok 12 - update validator accepts partial update and rejects invalid phone
+  ---
+  duration_ms: 0.154559
+  type: 'test'
+  ...
+# Subtest: ElectroCo inquiry maps bill details and sends mock mode header
+ok 13 - ElectroCo inquiry maps bill details and sends mock mode header
+  ---
+  duration_ms: 29.852125
+  type: 'test'
+  ...
+# Subtest: ElectroCo pay and query encode references and map server outcomes
+ok 14 - ElectroCo pay and query encode references and map server outcomes
+  ---
+  duration_ms: 1.623722
+  type: 'test'
+  ...
+# Subtest: AquaCo inquiry, pay and query send SOAP actions and parse namespaced XML
+ok 15 - AquaCo inquiry, pay and query send SOAP actions and parse namespaced XML
+  ---
+  duration_ms: 3.332765
+  type: 'test'
+  ...
+# Subtest: AquaCo surfaces non-success HTTP response with status code
+ok 16 - AquaCo surfaces non-success HTTP response with status code
+  ---
+  duration_ms: 1.828196
+  type: 'test'
+  ...
+# Subtest: TopUpNet inquiry and accepted payment map to pending; query maps final result
+ok 17 - TopUpNet inquiry and accepted payment map to pending; query maps final result
+  ---
+  duration_ms: 1.961949
+  type: 'test'
+  ...
+# Subtest: TopUpNet preserves definitive and retryable HTTP error classification
+ok 18 - TopUpNet preserves definitive and retryable HTTP error classification
+  ---
+  duration_ms: 0.841814
+  type: 'test'
+  ...
+# Subtest: NetCo batch upload handles success and rejected response
+ok 19 - NetCo batch upload handles success and rejected response
+  ---
+  duration_ms: 1.813056
+  type: 'test'
+  ...
+# Subtest: NetCo result download handles not-ready, CSV success and server error
+ok 20 - NetCo result download handles not-ready, CSV success and server error
+  ---
+  duration_ms: 1.402979
+  type: 'test'
+  ...
+# Subtest: factory resolves registered billers case-insensitively
+ok 21 - factory resolves registered billers case-insensitively
+  ---
+  duration_ms: 2.2183
+  type: 'test'
+  ...
+# Subtest: factory normalizes separators and whitespace
+ok 22 - factory normalizes separators and whitespace
+  ---
+  duration_ms: 0.198498
+  type: 'test'
+  ...
+# Subtest: factory rejects unregistered biller with client error
+ok 23 - factory rejects unregistered biller with client error
+  ---
+  duration_ms: 0.526799
+  type: 'test'
+  ...
+# Subtest: factory supports injected adapters
+ok 24 - factory supports injected adapters
+  ---
+  duration_ms: 0.180453
+  type: 'test'
+  ...
+# Subtest: ElectroCo maps success, failure and indeterminate responses
+ok 25 - ElectroCo maps success, failure and indeterminate responses
+  ---
+  duration_ms: 2.854187
+  type: 'test'
+  ...
+# Subtest: AquaCo maps SOAP success, failure and unknown responses
+ok 26 - AquaCo maps SOAP success, failure and unknown responses
+  ---
+  duration_ms: 2.120064
+  type: 'test'
+  ...
+# Subtest: TopUpNet maps success, failure, pending and unknown responses
+ok 27 - TopUpNet maps success, failure, pending and unknown responses
+  ---
+  duration_ms: 0.544192
+  type: 'test'
+  ...
+# Subtest: NetCo rejects live payment operations because it is batch-only
+ok 28 - NetCo rejects live payment operations because it is batch-only
+  ---
+  duration_ms: 0.97393
+  type: 'test'
+  ...
+# Subtest: UUID and actor validators cover valid, malformed and wrong-type values
+ok 29 - UUID and actor validators cover valid, malformed and wrong-type values
+  ---
+  duration_ms: 1.392186
+  type: 'test'
+  ...
+# Subtest: biller creation validates each required field and maximum length
+ok 30 - biller creation validates each required field and maximum length
+  ---
+  duration_ms: 2.265222
+  type: 'test'
+  ...
+# Subtest: biller update accepts every allowed field and rejects invalid values and unknown fields
+ok 31 - biller update accepts every allowed field and rejects invalid values and unknown fields
+  ---
+  duration_ms: 0.650767
+  type: 'test'
+  ...
+# Subtest: service creation validates required name, amount formats, range and optional fields
+ok 32 - service creation validates required name, amount formats, range and optional fields
+  ---
+  duration_ms: 0.654622
+  type: 'test'
+  ...
+# Subtest: input fields validate array shape, names, labels, lengths and optional property types
+ok 33 - input fields validate array shape, names, labels, lengths and optional property types
+  ---
+  duration_ms: 0.259616
+  type: 'test'
+  ...
+# Subtest: service update accepts partial valid changes and rejects invalid or unsupported changes
+ok 34 - service update accepts partial valid changes and rejects invalid or unsupported changes
+  ---
+  duration_ms: 0.598516
+  type: 'test'
+  ...
+# Subtest: fee rule validation covers fixed, percentage and tiered strategies
+ok 35 - fee rule validation covers fixed, percentage and tiered strategies
+  ---
+  duration_ms: 0.412057
+  type: 'test'
+  ...
+# Subtest: promotion validation checks strict calendar dates and date ordering
+ok 36 - promotion validation checks strict calendar dates and date ordering
+  ---
+  duration_ms: 0.79903
+  type: 'test'
+  ...
+# Subtest: daily limit validation accepts positive precision and rejects invalid levels or values
+ok 37 - daily limit validation accepts positive precision and rejects invalid levels or values
+  ---
+  duration_ms: 0.366662
+  type: 'test'
+  ...
+# Subtest: commission report requires initialized database
+ok 38 - commission report requires initialized database
+  ---
+  duration_ms: 1.86195
+  type: 'test'
+  ...
+# Subtest: commission report requires payment reference
+ok 39 - commission report requires payment reference
+  ---
+  duration_ms: 0.307918
+  type: 'test'
+  ...
+# Subtest: commission report returns not-found for unknown payment
+ok 40 - commission report returns not-found for unknown payment
+  ---
+  duration_ms: 0.238226
+  type: 'test'
+  ...
+# Subtest: commission report handles customer payment without an agent
+ok 41 - commission report handles customer payment without an agent
+  ---
+  duration_ms: 0.159668
+  type: 'test'
+  ...
+# Subtest: commission report rejects missing agent wallet
+ok 42 - commission report rejects missing agent wallet
+  ---
+  duration_ms: 0.248566
+  type: 'test'
+  ...
+# Subtest: commission report calculates available and held balances from ledger
+ok 43 - commission report calculates available and held balances from ledger
+  ---
+  duration_ms: 1.960492
+  type: 'test'
+  ...
+# Subtest: commission report rejects unsupported ledger entry
+ok 44 - commission report rejects unsupported ledger entry
+  ---
+  duration_ms: 0.267899
+  type: 'test'
+  ...
+# Subtest: commission report rejects ledger sequence that creates negative available balance
+ok 45 - commission report rejects ledger sequence that creates negative available balance
+  ---
+  duration_ms: 0.183222
+  type: 'test'
+  ...
+# Subtest: commission credit rejects invalid rates and missing, incomplete or non-agent payments
+ok 46 - commission credit rejects invalid rates and missing, incomplete or non-agent payments
+  ---
+  duration_ms: 1.627317
+  type: 'test'
+  ...
+# Subtest: commission credit requires an active agent and an agent wallet
+ok 47 - commission credit requires an active agent and an agent wallet
+  ---
+  duration_ms: 0.402824
+  type: 'test'
+  ...
+# Subtest: commission credit locks wallet, records commission, ledger and audit entry
+ok 48 - commission credit locks wallet, records commission, ledger and audit entry
+  ---
+  duration_ms: 0.53796
+  type: 'test'
+  ...
+# Subtest: commission credit is idempotent after wallet lock and creates no duplicate records
+ok 49 - commission credit is idempotent after wallet lock and creates no duplicate records
+  ---
+  duration_ms: 1.214331
+  type: 'test'
+  ...
+# Subtest: commission credit reports wallet lock conflict
+ok 50 - commission credit reports wallet lock conflict
+  ---
+  duration_ms: 0.610625
+  type: 'test'
+  ...
+# Subtest: zero commission is recorded without an invalid zero-value ledger entry
+ok 51 - zero commission is recorded without an invalid zero-value ledger entry
+  ---
+  duration_ms: 0.319599
+  type: 'test'
+  ...
+# Subtest: commission credit uses default rate and accepts payment reference through public method
+ok 52 - commission credit uses default rate and accepts payment reference through public method
+  ---
+  duration_ms: 0.471599
+  type: 'test'
+  ...
+# Subtest: public commission credit validates database, reference and rate
+ok 53 - public commission credit validates database, reference and rate
+  ---
+  duration_ms: 0.278073
+  type: 'test'
+  ...
+# Subtest: public commission credit returns existing commission after a duplicate-key race
+ok 54 - public commission credit returns existing commission after a duplicate-key race
+  ---
+  duration_ms: 0.202713
+  type: 'test'
+  ...
+# Subtest: public commission credit rethrows duplicate error when no matching commission exists
+ok 55 - public commission credit rethrows duplicate error when no matching commission exists
+  ---
+  duration_ms: 0.174742
+  type: 'test'
+  ...
+# Subtest: public commission credit rethrows unrelated transaction errors
+ok 56 - public commission credit rethrows unrelated transaction errors
+  ---
+  duration_ms: 0.336799
+  type: 'test'
+  ...
+# Subtest: commission report accounts for refund, fee income and released holds
+ok 57 - commission report accounts for refund, fee income and released holds
+  ---
+  duration_ms: 0.295978
+  type: 'test'
+  ...
+# Subtest: commission report rejects malformed monetary ledger amounts
+ok 58 - commission report rejects malformed monetary ledger amounts
+  ---
+  duration_ms: 0.351506
+  type: 'test'
+  ...
+# Subtest: fee service requires an initialized database
+ok 59 - fee service requires an initialized database
+  ---
+  duration_ms: 2.986026
+  type: 'test'
+  ...
+# Subtest: fee calculation requires serviceId
+ok 60 - fee calculation requires serviceId
+  ---
+  duration_ms: 0.387883
+  type: 'test'
+  ...
+# Subtest: fee calculation rejects malformed decimal and zero amount
+ok 61 - fee calculation rejects malformed decimal and zero amount
+  ---
+  duration_ms: 0.382825
+  type: 'test'
+  ...
+# Subtest: fixed fee strategy returns exact fee and total
+ok 62 - fixed fee strategy returns exact fee and total
+  ---
+  duration_ms: 0.463437
+  type: 'test'
+  ...
+# Subtest: percentage fee strategy calculates to two decimal places
+ok 63 - percentage fee strategy calculates to two decimal places
+  ---
+  duration_ms: 0.32399
+  type: 'test'
+  ...
+# Subtest: percentage fee strategy applies minimum fee
+ok 64 - percentage fee strategy applies minimum fee
+  ---
+  duration_ms: 0.452757
+  type: 'test'
+  ...
+# Subtest: tiered fee uses low fee at threshold
+ok 65 - tiered fee uses low fee at threshold
+  ---
+  duration_ms: 0.346848
+  type: 'test'
+  ...
+# Subtest: tiered fee uses high fee above threshold
+ok 66 - tiered fee uses high fee above threshold
+  ---
+  duration_ms: 0.162655
+  type: 'test'
+  ...
+# Subtest: active promotion decorates strategy with zero fee
+ok 67 - active promotion decorates strategy with zero fee
+  ---
+  duration_ms: 0.146422
+  type: 'test'
+  ...
+# Subtest: fee calculation rejects inactive or missing service
+ok 68 - fee calculation rejects inactive or missing service
+  ---
+  duration_ms: 0.310485
+  type: 'test'
+  ...
+# Subtest: fee calculation rejects service without linked fee rule
+ok 69 - fee calculation rejects service without linked fee rule
+  ---
+  duration_ms: 0.181952
+  type: 'test'
+  ...
+# Subtest: fee calculation enforces service amount limits
+ok 70 - fee calculation enforces service amount limits
+  ---
+  duration_ms: 0.20862
+  type: 'test'
+  ...
+# Subtest: fee calculation rejects unsupported rule type
+ok 71 - fee calculation rejects unsupported rule type
+  ---
+  duration_ms: 0.21466
+  type: 'test'
+  ...
+# Subtest: request sends method, headers, body and returns parsed JSON response
+ok 72 - request sends method, headers, body and returns parsed JSON response
+  ---
+  duration_ms: 35.495335
+  type: 'test'
+  ...
+# Subtest: request returns plain text for non-JSON content types and empty JSON as object
+ok 73 - request returns plain text for non-JSON content types and empty JSON as object
+  ---
+  duration_ms: 2.228466
+  type: 'test'
+  ...
+# Subtest: request rejects malformed JSON with a typed response error
+ok 74 - request rejects malformed JSON with a typed response error
+  ---
+  duration_ms: 1.143851
+  type: 'test'
+  ...
+# Subtest: request converts fetch failures to connection errors
+ok 75 - request converts fetch failures to connection errors
+  ---
+  duration_ms: 0.339086
+  type: 'test'
+  ...
+# Subtest: request converts aborts to timeout errors and clears timer
+ok 76 - request converts aborts to timeout errors and clears timer
+  ---
+  duration_ms: 5.964968
+  type: 'test'
+  ...
+# Subtest: requestJson serializes payload and merges JSON content type
+ok 77 - requestJson serializes payload and merges JSON content type
+  ---
+  duration_ms: 1.533521
+  type: 'test'
+  ...
+# Subtest: requestJson marks ordinary 4xx as definitive but 408 and 429 as retryable
+ok 78 - requestJson marks ordinary 4xx as definitive but 408 and 429 as retryable
+  ---
+  duration_ms: 1.736201
+  type: 'test'
+  ...
+# Subtest: integration inquiry accepts service and account number
+ok 79 - integration inquiry accepts service and account number
+  ---
+  duration_ms: 1.07435
+  type: 'test'
+  ...
+# Subtest: integration inquiry accepts billAccountRef alias
+ok 80 - integration inquiry accepts billAccountRef alias
+  ---
+  duration_ms: 0.207884
+  type: 'test'
+  ...
+# Subtest: integration inquiry rejects missing account
+ok 81 - integration inquiry rejects missing account
+  ---
+  duration_ms: 0.128512
+  type: 'test'
+  ...
+# Subtest: mock mode accepts success failed timeout
+ok 82 - mock mode accepts success failed timeout
+  ---
+  duration_ms: 0.359928
+  type: 'test'
+  ...
+# Subtest: mock mode rejects unsupported mode
+ok 83 - mock mode rejects unsupported mode
+  ---
+  duration_ms: 0.158735
+  type: 'test'
+  ...
+# Subtest: callback accepts success and failed statuses
+ok 84 - callback accepts success and failed statuses
+  ---
+  duration_ms: 0.164486
+  type: 'test'
+  ...
+# Subtest: callback rejects missing reference or invalid status
+ok 85 - callback rejects missing reference or invalid status
+  ---
+  duration_ms: 0.08818
+  type: 'test'
+  ...
+# Subtest: reference validator rejects missing reference
+ok 86 - reference validator rejects missing reference
+  ---
+  duration_ms: 0.133987
+  type: 'test'
+  ...
+# Subtest: money addition uses exact integer piastres
+ok 87 - money addition uses exact integer piastres
+  ---
+  duration_ms: 1.539452
+  type: 'test'
+  ...
+# Subtest: percentage calculations preserve decimal rates exactly
+ok 88 - percentage calculations preserve decimal rates exactly
+  ---
+  duration_ms: 0.36091
+  type: 'test'
+  ...
+# Subtest: money validation rejects zero, negative, malformed and over-precision amounts
+ok 89 - money validation rejects zero, negative, malformed and over-precision amounts
+  ---
+  duration_ms: 0.269558
+  type: 'test'
+  ...
+# Subtest: percentage rates are limited to 0 through 100 with at most 2 decimals
+ok 90 - percentage rates are limited to 0 through 100 with at most 2 decimals
+  ---
+  duration_ms: 1.476695
+  type: 'test'
+  ...
+# Subtest: notification payment ID accepts UUID
+ok 91 - notification payment ID accepts UUID
+  ---
+  duration_ms: 1.341047
+  type: 'test'
+  ...
+# Subtest: notification payment ID rejects invalid value
+ok 92 - notification payment ID rejects invalid value
+  ---
+  duration_ms: 0.328479
+  type: 'test'
+  ...
+# Subtest: Notifications sends SMS and Push for a successful payment
+ok 93 - Notifications sends SMS and Push for a successful payment
+  ---
+  duration_ms: 32.626856
+  type: 'test'
+  ...
+# SMS notification failed for PL-TEST-1: provider unavailable
+# PUSH notification failed for PL-TEST-1: provider unavailable
+# SMS notification failed for PL-TEST-1: User phone number is not available
+# Subtest: Notifications retries provider errors and marks delivery undelivered after three failures
+ok 94 - Notifications retries provider errors and marks delivery undelivered after three failures
+  ---
+  duration_ms: 757.606273
+  type: 'test'
+  ...
+# Subtest: Notifications handles missing phone without calling SMS provider and still sends Push
+ok 95 - Notifications handles missing phone without calling SMS provider and still sends Push
+  ---
+  duration_ms: 1.889122
+  type: 'test'
+  ...
+# Subtest: Notifications skips a duplicate notification record instead of sending twice
+ok 96 - Notifications skips a duplicate notification record instead of sending twice
+  ---
+  duration_ms: 0.938679
+  type: 'test'
+  ...
+# Subtest: Notifications validates database, outcome, payment existence, and notification query
+ok 97 - Notifications validates database, outcome, payment existence, and notification query
+  ---
+  duration_ms: 2.238954
+  type: 'test'
+  ...
+# Subtest: Notifications subscribes to payment.outcome and validates incoming events
+ok 98 - Notifications subscribes to payment.outcome and validates incoming events
+  ---
+  duration_ms: 0.436616
+  type: 'test'
+  ...
+# Subtest: stableStringify sorts object keys recursively
+ok 99 - stableStringify sorts object keys recursively
+  ---
+  duration_ms: 1.058201
+  type: 'test'
+  ...
+# Subtest: stableStringify preserves array order
+ok 100 - stableStringify preserves array order
+  ---
+  duration_ms: 0.585679
+  type: 'test'
+  ...
+# Subtest: hashRequest is stable when object key order differs
+ok 101 - hashRequest is stable when object key order differs
+  ---
+  duration_ms: 0.792554
+  type: 'test'
+  ...
+# Subtest: hashRequest changes when a payload value changes
+ok 102 - hashRequest changes when a payload value changes
+  ---
+  duration_ms: 0.125281
+  type: 'test'
+  ...
+# Subtest: getIdempotencyKey prefers the HTTP header
+ok 103 - getIdempotencyKey prefers the HTTP header
+  ---
+  duration_ms: 0.18865
+  type: 'test'
+  ...
+# Subtest: getIdempotencyKey falls back to the body and then null
+ok 104 - getIdempotencyKey falls back to the body and then null
+  ---
+  duration_ms: 0.119955
+  type: 'test'
+  ...
+# Subtest: recognises SQL Server duplicate key error numbers
+ok 105 - recognises SQL Server duplicate key error numbers
+  ---
+  duration_ms: 0.111487
+  type: 'test'
+  ...
+# Subtest: recognises duplicate-key request errors by code and message
+ok 106 - recognises duplicate-key request errors by code and message
+  ---
+  duration_ms: 0.236762
+  type: 'test'
+  ...
+# Subtest: does not classify unrelated errors as duplicate-key errors
+ok 107 - does not classify unrelated errors as duplicate-key errors
+  ---
+  duration_ms: 0.104981
+  type: 'test'
+  ...
+# Subtest: allows every transition explicitly defined by the payment lifecycle
+ok 108 - allows every transition explicitly defined by the payment lifecycle
+  ---
+  duration_ms: 1.904308
+  type: 'test'
+  ...
+# Subtest: allows UNKNOWN to resolve only to COMPLETED or FAILED
+ok 109 - allows UNKNOWN to resolve only to COMPLETED or FAILED
+  ---
+  duration_ms: 0.217105
+  type: 'test'
+  ...
+# Subtest: does not allow terminal states to transition again
+ok 110 - does not allow terminal states to transition again
+  ---
+  duration_ms: 0.151512
+  type: 'test'
+  ...
+# Subtest: rejects transitions that are not part of the lifecycle
+ok 111 - rejects transitions that are not part of the lifecycle
+  ---
+  duration_ms: 1.503469
+  type: 'test'
+  ...
+# Subtest: assertTransition returns normally for a valid transition
+ok 112 - assertTransition returns normally for a valid transition
+  ---
+  duration_ms: 0.268779
+  type: 'test'
+  ...
+# Subtest: assertTransition throws a conflict error for an invalid transition
+ok 113 - assertTransition throws a conflict error for an invalid transition
+  ---
+  duration_ms: 0.608149
+  type: 'test'
+  ...
+# Subtest: payment inquiry accepts valid input
+ok 114 - payment inquiry accepts valid input
+  ---
+  duration_ms: 1.483159
+  type: 'test'
+  ...
+# Subtest: payment inquiry rejects missing service ID
+ok 115 - payment inquiry rejects missing service ID
+  ---
+  duration_ms: 1.703785
+  type: 'test'
+  ...
+# Subtest: payment inquiry rejects blank account and invalid money precision
+ok 116 - payment inquiry rejects blank account and invalid money precision
+  ---
+  duration_ms: 0.203671
+  type: 'test'
+  ...
+# Subtest: payment inquiry rejects array inputData
+ok 117 - payment inquiry rejects array inputData
+  ---
+  duration_ms: 0.203441
+  type: 'test'
+  ...
+# Subtest: payment creation accepts valid body idempotency key
+ok 118 - payment creation accepts valid body idempotency key
+  ---
+  duration_ms: 0.210507
+  type: 'test'
+  ...
+# Subtest: payment creation accepts header idempotency key
+ok 119 - payment creation accepts header idempotency key
+  ---
+  duration_ms: 0.186946
+  type: 'test'
+  ...
+# Subtest: payment creation rejects missing idempotency key and invalid agent ID
+ok 120 - payment creation rejects missing idempotency key and invalid agent ID
+  ---
+  duration_ms: 0.139662
+  type: 'test'
+  ...
+# Subtest: payment reference validator rejects blank reference
+ok 121 - payment reference validator rejects blank reference
+  ---
+  duration_ms: 0.113522
+  type: 'test'
+  ...
+# Subtest: payment reference validator accepts a reference
+ok 122 - payment reference validator accepts a reference
+  ---
+  duration_ms: 0.19429
+  type: 'test'
+  ...
+# Subtest: settlement import accepts valid JSON file metadata
+ok 123 - settlement import accepts valid JSON file metadata
+  ---
+  duration_ms: 2.407209
+  type: 'test'
+  ...
+# Subtest: settlement import rejects impossible date and unsupported format
+ok 124 - settlement import rejects impossible date and unsupported format
+  ---
+  duration_ms: 0.627208
+  type: 'test'
+  ...
+# Subtest: file and difference ID validators accept UUID
+ok 125 - file and difference ID validators accept UUID
+  ---
+  duration_ms: 0.323398
+  type: 'test'
+  ...
+# Subtest: file ID validator rejects malformed ID
+ok 126 - file ID validator rejects malformed ID
+  ---
+  duration_ms: 0.45996
+  type: 'test'
+  ...
+# Subtest: run validator accepts boolean completeFile and rejects string
+ok 127 - run validator accepts boolean completeFile and rejects string
+  ---
+  duration_ms: 0.172688
+  type: 'test'
+  ...
+# Subtest: review validator accepts supported status and bounded note
+ok 128 - review validator accepts supported status and bounded note
+  ---
+  duration_ms: 0.132773
+  type: 'test'
+  ...
+# Subtest: review validator rejects unsupported status and long note
+ok 129 - review validator rejects unsupported status and long note
+  ---
+  duration_ms: 0.107033
+  type: 'test'
+  ...
+(node:4612) ExperimentalWarning: glob is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+1..129
+# tests 129
+# suites 0
+# pass 129
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2262.368905
+# start of coverage report
+# ---------------------------------------------------------------------------------------------------------
+# file                             | line % | branch % | funcs % | uncovered lines
+# ---------------------------------------------------------------------------------------------------------
+# Modules                          |        |          |         | 
+#  Accounts and Wallets            |        |          |         | 
+#   accounts.validations.js        |  81.01 |    69.77 |  100.00 | 28-32 35-39 49-53 63-67 129-133 143-147
+#  Biller Catalog                  |        |          |         | 
+#   billers.validations.js         | 100.00 |   100.00 |  100.00 | 
+#  Biller Integration              |        |          |         | 
+#   adapters                       |        |          |         | 
+#    AquaCoAdapter.js              | 100.00 |    81.48 |  100.00 | 
+#    BillerAdapter.js              |  66.67 |    66.67 |   25.00 | 6-7 12-13 16-17 20-21
+#    ElectroCoAdapter.js           | 100.00 |    68.42 |  100.00 | 
+#    httpClient.js                 | 100.00 |    80.00 |  100.00 | 
+#    NetCoAdapter.js               | 100.00 |    77.78 |  100.00 | 
+#    TopUpNetAdapter.js            |  98.18 |    77.78 |  100.00 | 36
+#   factories                      |        |          |         | 
+#    BillerAdapterFactory.js       | 100.00 |    88.89 |  100.00 | 
+#   integration.validations.js     |  92.11 |    70.00 |  100.00 | 6-7 19
+#  Fees and Commission             |        |          |         | 
+#   commission.service.js          | 100.00 |   100.00 |  100.00 | 
+#   fee.service.js                 |  92.62 |    83.33 |   92.31 | 111-119
+#  Notifications                   |        |          |         | 
+#   notifications.service.js       |  96.73 |    80.33 |   91.67 | 74 98-99 192-195
+#   notifications.validations.js   | 100.00 |   100.00 |  100.00 | 
+#  Payment Processing              |        |          |         | 
+#   paymentIdempotency.js          | 100.00 |    94.12 |  100.00 | 
+#   payments.validations.js        | 100.00 |    72.73 |  100.00 | 
+#   paymentStateMachine.js         | 100.00 |   100.00 |  100.00 | 
+#  Reconciliation                  |        |          |         | 
+#   reconciliation.validations.js  |  88.37 |    63.33 |  100.00 | 11-12 15-16 24-25 36-37 51-52
+# ---------------------------------------------------------------------------------------------------------
+# all files                        |  96.32 |    84.67 |   95.65 | 
+# ---------------------------------------------------------------------------------------------------------
+# end of coverage report

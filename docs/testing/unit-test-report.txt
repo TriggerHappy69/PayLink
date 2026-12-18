@@ -1,0 +1,6 @@
+PayLink Phase 2 unit test run
+Command: npm test
+Runtime: Node.js built-in test runner
+Result: 129 tests passed, 0 failed.
+
+This report is a local preparation-environment run. It does not replace a CI run linked from GitHub Actions.
