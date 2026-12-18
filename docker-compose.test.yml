@@ -12,7 +12,7 @@ services:
       DB_HOST: database
       DB_PORT: 1433
       DB_NAME: PayLink_Test
-      DB_PASSWORD: ${MSSQL_SA_PASSWORD}
+      DB_PASSWORD: "PayLink2026!DB"
       ELECTROCO_BASE_URL: http://electroco:5101
       AQUACO_SOAP_URL: http://aquaco:5102/soap
       TOPUPNET_BASE_URL: http://topupnet:5103
