@@ -1,9 +1,55 @@
 services:
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: Paylink
     ports:
       - "5000:5000"
+    environment:
+      DB_HOST: database
+      DB_PASSWORD: ${MSSQL_SA_PASSWORD}
+      ELECTROCO_BASE_URL: http://electroco:5101
+      AQUACO_SOAP_URL: http://aquaco:5102/soap
+      TOPUPNET_BASE_URL: http://topupnet:5103
+      TOPUPNET_CALLBACK_URL: http://app:5000/api/integration/topupnet/callback
+      NETCO_BASE_URL: http://netco:5104
+      BILLER_TIMEOUT_MS: 10000
+      NETCO_TIMEOUT_MS: 30000
+      MOCK_SMS_URL: http://mock-sms:5201/send
+      MOCK_PUSH_URL: http://mock-push:5202/send
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672
+    depends_on:
+      database:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      electroco:
+        condition: service_started
+      aquaco:
+        condition: service_started
+      topupnet:
+        condition: service_started
+      netco:
+        condition: service_started
+      mock-sms:
+        condition: service_started
+      mock-push:
+        condition: service_started
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    container_name: paylink-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
 
   database:
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -11,11 +57,87 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
-      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
     ports:
       - "1433:1433"
     volumes:
       - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/bin/bash", "-c", "echo > /dev/tcp/127.0.0.1/1433"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  electroco:
+    build:
+      context: ./electroco
+      dockerfile: Dockerfile
+    container_name: paylink-electroco
+    environment:
+      PORT: 5101
+    ports:
+      - "5101:5101"
+    restart: unless-stopped
+
+  aquaco:
+    build:
+      context: ./aquaco
+      dockerfile: Dockerfile
+    container_name: paylink-aquaco
+    environment:
+      PORT: 5102
+    ports:
+      - "5102:5102"
+    restart: unless-stopped
+
+  topupnet:
+    build:
+      context: ./topupnet
+      dockerfile: Dockerfile
+    container_name: paylink-topupnet
+    environment:
+      PORT: 5103
+      CALLBACK_DELAY_MS: 5000
+      DUPLICATE_CALLBACK: "false"
+    ports:
+      - "5103:5103"
+    restart: unless-stopped
+
+  netco:
+    build:
+      context: ./netco
+      dockerfile: Dockerfile
+    container_name: paylink-netco
+    environment:
+      PORT: 5104
+      RESULT_DELAY_MS: 15000
+    ports:
+      - "5104:5104"
+    restart: unless-stopped
+
+  mock-sms:
+    build:
+      context: ./mock-sms
+      dockerfile: Dockerfile
+    container_name: paylink-mock-sms
+    environment:
+      PORT: 5201
+    ports:
+      - "5201:5201"
+    restart: unless-stopped
+
+  mock-push:
+    build:
+      context: ./mock-push
+      dockerfile: Dockerfile
+    container_name: paylink-mock-push
+    environment:
+      PORT: 5202
+    ports:
+      - "5202:5202"
+    restart: unless-stopped
 
 volumes:
   sqlserver_data:
