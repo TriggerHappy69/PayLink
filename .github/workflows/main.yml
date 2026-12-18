@@ -17,6 +17,7 @@ jobs:
       DB_PORT: 1434
       DB_NAME: PayLink_Test
       DB_USER: sa
+      EXPECT_SMS_OUTAGE: "true"
       DB_PASSWORD: "PayLink2026!DB"
       MSSQL_SA_PASSWORD: "PayLink2026!DB"
 
