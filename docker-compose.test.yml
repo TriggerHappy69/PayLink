@@ -1,5 +1,7 @@
+
 # Standalone isolated integration-test stack for PayLink.
 # Run with: docker compose -p paylink-test -f docker-compose.test.yml up -d --build
+
 services:
   app:
     build:
@@ -25,6 +27,8 @@ services:
     depends_on:
       database:
         condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
       electroco:
         condition: service_started
       aquaco:
@@ -57,6 +61,34 @@ services:
       timeout: 5s
       retries: 12
       start_period: 20s
+    restart: "no"
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DB_PASSWORD: "PayLink2026!DB"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        set -e
+        echo "Waiting for SQL Server..."
+        for i in {1..30}; do
+          if /opt/mssql-tools18/bin/sqlcmd -S database -d master -U sa -P "$$DB_PASSWORD" -C -Q "SELECT 1" >/dev/null 2>&1; then
+            echo "SQL Server is ready."
+            break
+          fi
+          if [ "$$i" -eq 30 ]; then
+            echo "SQL Server did not become ready."
+            exit 1
+          fi
+          sleep 5
+        done
+        echo "Creating PayLink_Test if it does not exist..."
+        /opt/mssql-tools18/bin/sqlcmd -S database -d master -U sa -P "$$DB_PASSWORD" -C -b -Q "IF DB_ID(N'PayLink_Test') IS NULL CREATE DATABASE [PayLink_Test];"
+        echo "PayLink_Test database is ready."
     restart: "no"
 
   electroco:
