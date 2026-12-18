@@ -4,13 +4,26 @@ module.exports = [
     languageOptions: {
       sourceType: 'commonjs',
       globals: {
+        // Node.js
         require: 'readonly',
         module: 'writable',
+        exports: 'writable',
         process: 'readonly',
         console: 'readonly',
-        fetch: 'readonly',
-        setTimeout: 'readonly',
         __dirname: 'readonly',
+        __filename: 'readonly',
+        Buffer: 'readonly',
+        URL: 'readonly',
+        AbortController: 'readonly',
+        AbortSignal: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+
+        // Fetch API
+        fetch: 'readonly',
+        Response: 'readonly',
       },
     },
     rules: {
