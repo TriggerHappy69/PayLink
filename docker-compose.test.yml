@@ -140,7 +140,7 @@ services:
       dockerfile: Dockerfile
     environment:
       PORT: 5201
-      MOCK_SMS_FAIL: ${MOCK_SMS_FAIL:-false}
+      MOCK_SMS_FAIL: "true"
     ports:
       - "5211:5201"
     restart: unless-stopped
