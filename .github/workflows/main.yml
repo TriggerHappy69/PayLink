@@ -1,4 +1,3 @@
-
 name: PayLink CI
 
 on:
@@ -48,6 +47,28 @@ jobs:
 
       - name: Start isolated test stack
         run: docker compose -p paylink-test -f docker-compose.test.yml up -d
+
+      # Compose "up -d" only starts containers; it does not wait for the
+      # application migrations and API listener to become ready. The smoke
+      # endpoint also queries dbo.users, so HTTP 200 proves the schema exists.
+      - name: Wait for API and database readiness
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            if response="$(curl --silent --show-error --fail "$PAYLINK_API_URL/test-db" 2>/dev/null)"; then
+              if echo "$response" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const x=JSON.parse(s);process.exit(x.connected === true ? 0 : 1)})"; then
+                echo "PayLink API is ready and the migrated database is accessible."
+                exit 0
+              fi
+            fi
+            echo "Waiting for PayLink API/database readiness ($attempt/60)..."
+            sleep 5
+          done
+          echo "PayLink API/database did not become ready within 5 minutes."
+          docker compose -p paylink-test -f docker-compose.test.yml ps
+          docker compose -p paylink-test -f docker-compose.test.yml logs app db-init database
+          exit 1
 
       - name: Run integration tests
         run: npm run test:integration
