@@ -8,6 +8,7 @@ const commissionService = require('../Fees and Commission/commission.service');
 
 let db;
 let eventBus;
+let notificationService;
 
 const setDatabase = (connection) => {
     db = connection;
@@ -15,6 +16,10 @@ const setDatabase = (connection) => {
 
 const setEventBus = (bus) => {
     eventBus = bus;
+};
+
+const setNotificationService = (service) => {
+    notificationService = service;
 };
 
 const ensureDatabase = () => {
@@ -753,16 +758,31 @@ const applyBillerResult = async (
         return { payment: refunded, notificationOutcome: 'FAILED' };
     });
 
-    if (outcome.notificationOutcome && eventBus) {
-        try {
-            await eventBus.publish('payment.outcome', {
-                paymentId: outcome.payment.id,
-                outcome: outcome.notificationOutcome,
-                reason: reason || null
-            });
-        } catch (publishError) {
-            // Broker failure must never undo a committed financial payment.
-            console.error(`Could not publish payment.outcome for ${reference}:`, publishError.message);
+    if (outcome.notificationOutcome) {
+        if (eventBus) {
+            try {
+                await eventBus.publish('payment.outcome', {
+                    paymentId: outcome.payment.id,
+                    outcome: outcome.notificationOutcome,
+                    reason: reason || null
+                });
+            } catch (publishError) {
+                // Broker failure must never undo a committed financial payment.
+                console.error(`Could not publish payment.outcome for ${reference}:`, publishError.message);
+            }
+        } else if (notificationService) {
+            try {
+                // Use the Notifications module directly when no event bus is configured.
+                // Delivery happens after the financial transaction commits.
+                await notificationService.notifyPaymentOutcome(
+                    outcome.payment.id,
+                    outcome.notificationOutcome,
+                    reason || null
+                );
+            } catch (notificationError) {
+                // Notification failure must never roll back a committed payment.
+                console.error(`Could not deliver payment notification for ${reference}:`, notificationError.message);
+            }
         }
     }
 
@@ -772,6 +792,7 @@ const applyBillerResult = async (
 module.exports = {
     setDatabase,
     setEventBus,
+    setNotificationService,
     createInquiry,
     createPayment,
     getPaymentByReference,
