@@ -1,0 +1,127 @@
+# Standalone isolated integration-test stack for PayLink.
+# Run with: docker compose -p paylink-test -f docker-compose.test.yml up -d --build
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      NODE_ENV: test
+      RUN_INTEGRATION_TESTS: "true"
+      PAYLINK_TEST_STACK: isolated-compose
+      DB_HOST: database
+      DB_PORT: 1433
+      DB_NAME: PayLink_Test
+      DB_PASSWORD: ${MSSQL_SA_PASSWORD}
+      ELECTROCO_BASE_URL: http://electroco:5101
+      AQUACO_SOAP_URL: http://aquaco:5102/soap
+      TOPUPNET_BASE_URL: http://topupnet:5103
+      TOPUPNET_CALLBACK_URL: http://app:5000/api/integration/topupnet/callback
+      NETCO_BASE_URL: http://netco:5104
+      BILLER_TIMEOUT_MS: 10000
+      NETCO_TIMEOUT_MS: 30000
+      MOCK_SMS_URL: http://mock-sms:5201/send
+      MOCK_PUSH_URL: http://mock-push:5202/send
+    depends_on:
+      database:
+        condition: service_healthy
+      electroco:
+        condition: service_started
+      aquaco:
+        condition: service_started
+      topupnet:
+        condition: service_started
+      netco:
+        condition: service_started
+      mock-sms:
+        condition: service_started
+      mock-push:
+        condition: service_started
+    ports:
+      - "5001:5000"
+    restart: "no"
+
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    ports:
+      - "1434:1433"
+    volumes:
+      - sqlserver_test_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/bin/bash", "-c", "echo > /dev/tcp/127.0.0.1/1433"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: "no"
+
+  electroco:
+    build:
+      context: ./electroco
+      dockerfile: Dockerfile
+    environment:
+      PORT: 5101
+    ports:
+      - "5111:5101"
+    restart: unless-stopped
+
+  aquaco:
+    build:
+      context: ./aquaco
+      dockerfile: Dockerfile
+    environment:
+      PORT: 5102
+    ports:
+      - "5112:5102"
+    restart: unless-stopped
+
+  topupnet:
+    build:
+      context: ./topupnet
+      dockerfile: Dockerfile
+    environment:
+      PORT: 5103
+      CALLBACK_DELAY_MS: 250
+      DUPLICATE_CALLBACK: "true"
+    ports:
+      - "5113:5103"
+    restart: unless-stopped
+
+  netco:
+    build:
+      context: ./netco
+      dockerfile: Dockerfile
+    environment:
+      PORT: 5104
+      RESULT_DELAY_MS: 15000
+    ports:
+      - "5114:5104"
+    restart: unless-stopped
+
+  mock-sms:
+    build:
+      context: ./mock-sms
+      dockerfile: Dockerfile
+    environment:
+      PORT: 5201
+      MOCK_SMS_FAIL: ${MOCK_SMS_FAIL:-false}
+    ports:
+      - "5211:5201"
+    restart: unless-stopped
+
+  mock-push:
+    build:
+      context: ./mock-push
+      dockerfile: Dockerfile
+    environment:
+      PORT: 5202
+    ports:
+      - "5212:5202"
+    restart: unless-stopped
+
+volumes:
+  sqlserver_test_data:

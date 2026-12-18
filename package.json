@@ -1,0 +1,27 @@
+{
+  "name": "paylink",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Paylink.js",
+  "scripts": {
+  "start": "node Paylink.js",
+  "test": "node --test tests/unit/*.test.js",
+  "test:integration": "node --test tests/integration/*.test.js",
+  "test:coverage": "node --test --experimental-test-coverage tests/unit/*.test.js",
+  "test:coverage:gate": "node --test --experimental-test-coverage --test-coverage-lines=70 tests/unit/*.test.js",
+  "cli": "node cli/index.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "tedious": "^20.4.3",
+    "amqplib": "^0.10.8"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5"
+  }
+}
