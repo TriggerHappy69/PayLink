@@ -46,7 +46,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
-      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+      MSSQL_SA_PASSWORD: "PayLink2026!DB"
     ports:
       - "1434:1433"
     volumes:
