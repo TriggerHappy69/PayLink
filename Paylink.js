@@ -48,7 +48,8 @@ const createBillerIntegration = require('./Modules/Biller Integration');
 
 const billerIntegration = createBillerIntegration({
     db,
-    paymentService: paymentsService
+    paymentService: paymentsService,
+    startRetryWorker: false
 });
 
 // NetCo demo scheduler: submit one CSV batch every configured interval, then
@@ -158,6 +159,20 @@ async function startServer() {
             await db.raw('SELECT 1');
 
             console.log('Database connected successfully!');
+
+            // The isolated integration-test stack starts with an empty database.
+            // Apply pending migrations before exposing the API to integration tests.
+            if (process.env.NODE_ENV === 'test') {
+                const [batchNo, migrations] = await db.migrate.latest();
+                console.log(
+                    migrations.length
+                        ? `Database migrations completed (batch ${batchNo}): ${migrations.join(', ')}`
+                        : 'Database schema is already up to date.'
+                );
+            }
+
+            // Start background workers only after the database schema is ready.
+            billerIntegration.retryService.start();
 
             app.listen(5000, () => {
                 console.log('Program is running on port 5000');
