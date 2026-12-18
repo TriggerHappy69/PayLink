@@ -131,6 +131,7 @@ const notificationsService = require('./Modules/Notifications/notifications.serv
 
 // Use the SAME shared database connection
 notificationsService.setDatabase(db);
+paymentsService.setNotificationService(notificationsService);
 
 // Register Module 6 API routes
 const notificationsRoutes = require('./Modules/Notifications/notifications.routes');
